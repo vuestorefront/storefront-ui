@@ -29,7 +29,7 @@ jobs:
         run: |
           cat .github/workflows/public_env_info/${{ inputs.ENVIRONMENT }}_docs.txt >> $GITHUB_ENV
       - name: Build and publish docker image
-        uses: elgohr/Publish-Docker-Github-Action@v5
+        uses: elgohr/Publish-Docker-Github-Action@1c2f28ccd9476e8a936ac9a1f287405504c93304 # v5
         env:
           ENVIRONMENT: ${{ inputs.ENVIRONMENT }}
           TARGET_DOMAIN: ${{ inputs.TARGET_DOMAIN }}
