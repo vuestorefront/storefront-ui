@@ -141,6 +141,7 @@ Avoid adding `div` tags to slots. If an input element is wrapped in `label` tag 
 | ------------ | --------        | ------------- | -------------------------------------- |
 | `size`         | `SfInputSize`  | `'base'`          | `'sm'`, `'base'`, `'lg'`                           |
 | `invalid`      | `boolean`         | `false`         |                                        |
+| `autofocus`    | `boolean`         | `false`         |                                        |
 | `wrapperTag`    | `string`         | `span`        | Any tag name for input wrapper         |
 ::
 
@@ -149,6 +150,7 @@ Avoid adding `div` tags to slots. If an input element is wrapped in `label` tag 
 | ------------ | --------        | ------------- | -------------------------------------- |
 | `size`         | `SfInputSize`  | `'base'`          | `'sm'`, `'base'`, `'lg'`                           |
 | `invalid`      | `boolean`         | `false`         |                                        |
+| `autofocus`    | `boolean`         | `false`         |                                        |
 | `wrapperAs`    | `string`          | `span`        | Any tag name for input wrapper         |
 | `className`    | `string`          |               |                                        |
 | `slotPrefix`   | `ReactNode`       |               |                                        |

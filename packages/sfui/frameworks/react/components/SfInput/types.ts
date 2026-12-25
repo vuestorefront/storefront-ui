@@ -6,6 +6,7 @@ export { SfInputSize };
 export interface SfInputProps extends PropsWithStyle, Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   size?: `${SfInputSize}`;
   invalid?: boolean;
+  autofocus?: boolean;
   slotPrefix?: ReactNode;
   slotSuffix?: ReactNode;
   wrapperClassName?: string;

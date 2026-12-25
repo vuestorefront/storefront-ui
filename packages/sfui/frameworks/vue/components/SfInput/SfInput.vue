@@ -8,7 +8,7 @@ const getSizeClasses = {
 
 <script lang="ts" setup>
 import type { PropType, ConcreteComponent } from 'vue';
-import { computed, ref, toRefs } from 'vue';
+import { computed, onMounted, ref, toRefs } from 'vue';
 import { SfInputSize, twMerge, useFocusVisible, useTwMergeRoot } from '@storefront-ui/vue';
 
 defineOptions({
@@ -32,6 +32,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  autofocus: {
+    type: Boolean,
+    default: false,
+  },
   wrapperClass: {
     type: [String, Object],
     default: '',
@@ -41,8 +45,15 @@ const { attrsWithoutClass } = useTwMergeRoot();
 const emit = defineEmits<{
   (event: 'update:modelValue', value: string | number): void;
 }>();
-const { modelValue, invalid } = toRefs(props);
-const { isFocusVisible } = useFocusVisible({ isTextInput: true });
+const { modelValue, invalid, autofocus } = toRefs(props);
+const { isFocusVisible } = useFocusVisible({ isTextInput: true, autoFocus: autofocus.value });
+const inputRef = ref<HTMLInputElement | null>(null);
+
+onMounted(() => {
+  if (autofocus.value) {
+    inputRef.value?.focus();
+  }
+});
 
 /*
 Internal state has been implemented due to useFocusVisible and how it works. Main reason is that
@@ -78,6 +89,7 @@ const inputValue = computed({
   >
     <slot name="prefix" />
     <input
+      ref="inputRef"
       :class="
         twMerge(
           'min-w-[80px] w-full text-base outline-hidden appearance-none text-neutral-900 disabled:cursor-not-allowed disabled:bg-transparent read-only:bg-transparent',
@@ -85,6 +97,7 @@ const inputValue = computed({
         )
       "
       :size="1"
+      :autofocus="autofocus"
       data-testid="input-field"
       v-model="inputValue"
       v-bind="attrsWithoutClass"
