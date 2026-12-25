@@ -11,6 +11,11 @@ export default class SfInputObject extends BasePage {
     return this;
   }
 
+  isFocused() {
+    this.inputElement.should('be.focused');
+    return this;
+  }
+
   hasReadonly() {
     this.inputElement.should('have.attr', 'readonly');
   }

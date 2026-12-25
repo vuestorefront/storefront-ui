@@ -15,6 +15,7 @@ describe('SfInput', () => {
   let wrapperTag: string;
   let value = '';
   let readonly;
+  let autofocus: boolean;
 
   const page = () => new SfInputBaseObject('input');
 
@@ -28,6 +29,7 @@ describe('SfInput', () => {
           placeholder,
           invalid,
           readonly,
+          autofocus,
           wrapperTag,
           modelValue: value,
           'onUpdate:modelValue': onChangeSpy,
@@ -41,6 +43,7 @@ describe('SfInput', () => {
           invalid={invalid}
           size={size}
           readOnly={readonly}
+          autofocus={autofocus}
           wrapperAs={wrapperAs}
           onChange={onChangeSpy}
         />
@@ -54,7 +57,7 @@ describe('SfInput', () => {
 
   afterEach(() => {
     size = SfInputSize.base;
-    (placeholder = 'Placeholder'), (readonly = undefined);
+    (placeholder = 'Placeholder'), (readonly = undefined), (autofocus = false);
   });
 
   it('initial state', () => {
@@ -120,6 +123,17 @@ describe('SfInput', () => {
 
       page().hasReadonly();
       page().makeSnapshot();
+    });
+  });
+
+  describe('when prop autofocus is true', () => {
+    before(() => {
+      autofocus = true;
+    });
+    it('should focus the input', () => {
+      initializeComponent();
+
+      page().isFocused();
     });
   });
 

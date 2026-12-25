@@ -11,11 +11,23 @@ const sizeClasses = {
 
 const SfInput = polymorphicForwardRef<typeof defaultWrapperTag, SfInputProps>(
   (
-    { wrapperAs, size = SfInputSize.base, slotPrefix, slotSuffix, invalid, className, wrapperClassName, ...attributes },
+    {
+      wrapperAs,
+      size = SfInputSize.base,
+      slotPrefix,
+      slotSuffix,
+      invalid,
+      className,
+      wrapperClassName,
+      autoFocus,
+      autofocus,
+      ...attributes
+    },
     ref,
   ) => {
     const WrapperTag = wrapperAs || defaultWrapperTag;
-    const { isFocusVisible } = useFocusVisible({ isTextInput: true });
+    const isAutoFocused = autoFocus ?? autofocus;
+    const { isFocusVisible } = useFocusVisible({ isTextInput: true, autoFocus: isAutoFocused });
 
     return (
       <WrapperTag
@@ -41,6 +53,7 @@ const SfInput = polymorphicForwardRef<typeof defaultWrapperTag, SfInputProps>(
           data-testid="input-field"
           size={1}
           ref={ref}
+          autoFocus={isAutoFocused}
           {...attributes}
         />
         {slotSuffix}
