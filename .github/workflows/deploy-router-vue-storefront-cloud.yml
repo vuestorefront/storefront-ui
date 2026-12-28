@@ -30,7 +30,7 @@ jobs:
       deployments: write
 
     steps:
-      - uses: chrnorm/deployment-action@releases/v1
+      - uses: chrnorm/deployment-action@fe2fba14b486343ce6893cff73b80e153063917a # releases/v1
         name: Create GitHub deployment
         id: deployment
         with:
@@ -48,7 +48,7 @@ jobs:
           fi
       - name: Update deployment status (success)
         if: success()
-        uses: chrnorm/deployment-status@releases/v1
+        uses: chrnorm/deployment-status@598d987f3a8dec3817b995f810e6de7c06c92106 # releases/v1
         with:
           token: "${{ github.token }}"
           target_url: ${{ needs.configure-enviroment.outputs.target-domain }}
@@ -57,7 +57,7 @@ jobs:
           deployment_id: ${{ steps.deployment.outputs.deployment_id }}
       - name: Update deployment status (failure)
         if: failure()
-        uses: chrnorm/deployment-status@releases/v1
+        uses: chrnorm/deployment-status@598d987f3a8dec3817b995f810e6de7c06c92106 # releases/v1
         with:
           token: "${{ github.token }}"
           target_url: ${{ needs.configure-enviroment.outputs.target-domain }}
